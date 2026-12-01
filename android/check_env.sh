@@ -1,0 +1,13 @@
+#!/data/data/com.termux/files/usr/bin/bash
+echo "=== TERMUX ENV CHECK ==="
+echo "--- pkg list ---"
+dpkg --list 2>/dev/null | grep -E "python|pip|nodejs|git|clang|cmake" || echo "No matching packages"
+echo "--- python check ---"
+which python 2>/dev/null && python --version 2>/dev/null || echo "Python not installed"
+echo "--- pip check ---"
+which pip 2>/dev/null && pip --version 2>/dev/null || echo "pip not installed"
+echo "--- pip list ---"
+pip list 2>/dev/null || echo "pip list failed"
+echo "--- storage ---"
+ls ~/storage 2>/dev/null || echo "storage not setup"
+echo "=== DONE ==="
